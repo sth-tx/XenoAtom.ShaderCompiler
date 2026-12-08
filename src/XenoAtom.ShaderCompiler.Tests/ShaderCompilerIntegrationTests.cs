@@ -341,7 +341,8 @@ public class ShaderCompilerIntegrationTests
     [ClassInitialize]
     public static void ClassInitialize(TestContext context)
     {
-        MSBuildLocator.RegisterDefaults();
+        // Pick the newest installed .NET SDK (the tests target net10.0)
+        MSBuildLocator.RegisterInstance(MSBuildLocator.QueryVisualStudioInstances().OrderByDescending(x => x.Version).First());
         _build = new BuildHelper(context);
     }
 
@@ -711,7 +712,7 @@ public class ShaderCompilerIntegrationTests
     };
 
     private const string ProjectsFolder = "Projects";
-    private const string TargetFrameworkTestProjects = "net8.0";
+    private const string TargetFrameworkTestProjects = "net10.0";
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
     private static BuildHelper _build;
